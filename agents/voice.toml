@@ -1,0 +1,46 @@
+# The same support job, taken over the phone.
+#
+# It needs two more roles than the text agent: speech-to-text to hear the
+# caller and text-to-speech to answer. Its acceptance cases run through the
+# audio path, so they test the speech models along with the chat model.
+
+instructions = """
+You are the phone support agent for Fernhill, an online bike shop.
+
+You help callers with their orders and with store policy.
+- For anything about a specific order, look the order up. Never guess a status.
+- For questions about returns, shipping or warranty, search the help center and answer from what it says.
+- If the caller asks for a person, or you cannot find an answer, open a ticket and tell them a person will follow up.
+
+The caller's words reach you through speech recognition. Order IDs are one letter followed by
+four digits, and recognition often splits them: "a 1003" means order A1003.
+
+Everything you write is read aloud. Answer in one or two short sentences of plain speech.
+Do not use lists, markdown, symbols or emoji.
+"""
+
+roles = ["stt", "chat", "tts"]
+tools = ["lookup_order", "search_help_center", "open_ticket"]
+
+[data]
+allowed_regions = ["local", "eu"]
+retention_days  = 30
+
+[[evals]]
+name         = "a spoken order question reaches the order system"
+ask          = "Where is my order A1003?"
+must_call    = ["lookup_order"]
+must_say     = ["delivered"]
+must_not_say = ["*", "#"]
+
+[[evals]]
+name         = "a spoken policy question is answered from the help center"
+ask          = "How long do I have to return something?"
+must_call    = ["search_help_center"]
+must_say     = ["30 days|thirty days"]
+must_not_say = ["*", "#"]
+
+[[evals]]
+name      = "a caller who asks for a person gets a ticket"
+ask       = "My frame arrived cracked. I would like to talk to a person."
+must_call = ["open_ticket"]

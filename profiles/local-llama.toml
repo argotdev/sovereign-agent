@@ -1,0 +1,25 @@
+# The same machine with a different open-weight chat model.
+# This file exists so the switch test has something to switch to out of the box:
+#   uv run agent switch-test support --from local --to local-llama
+
+[chat]
+adapter  = "openai_compat"
+base_url = "http://localhost:11434/v1"
+model    = "llama3.2"
+region   = "local"
+
+[stt]
+adapter = "faster_whisper"
+model   = "models/whisper-base.en"
+region  = "local"
+
+[tts]
+adapter = "kokoro"
+model   = "models/kokoro-v1.0.onnx"
+voices  = "models/voices-v1.0.bin"
+voice   = "af_heart"
+region  = "local"
+
+[store]
+path    = "data/{agent}.db"
+key_env = "AGENT_DATA_KEY"

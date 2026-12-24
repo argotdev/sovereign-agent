@@ -1,0 +1,31 @@
+# The chat model on a provider in a jurisdiction you chose. Everything else stays local.
+#
+# The values under [chat] are an example (Scaleway's Generative APIs, hosted in
+# Paris). Any OpenAI-compatible provider works: change base_url and model, and
+# check the provider's current model list, because hosted model IDs get retired.
+#
+# Pick an open-weight model here and the provider is replaceable too. The same
+# weights can be served by another provider, or by you.
+
+[chat]
+adapter     = "openai_compat"
+base_url    = "https://api.scaleway.ai/v1"
+model       = "llama-3.3-70b-instruct"
+api_key_env = "REGIONAL_API_KEY"
+region      = "eu"
+
+[stt]
+adapter = "faster_whisper"
+model   = "models/whisper-base.en"
+region  = "local"
+
+[tts]
+adapter = "kokoro"
+model   = "models/kokoro-v1.0.onnx"
+voices  = "models/voices-v1.0.bin"
+voice   = "af_heart"
+region  = "local"
+
+[store]
+path    = "data/{agent}.db"
+key_env = "AGENT_DATA_KEY"

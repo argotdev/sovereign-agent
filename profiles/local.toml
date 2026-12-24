@@ -1,0 +1,23 @@
+# Everything on hardware you control. Nothing here leaves the machine.
+
+[chat]
+adapter  = "openai_compat"
+base_url = "http://localhost:11434/v1"  # Ollama. vLLM, llama.cpp and LM Studio serve the same protocol.
+model    = "qwen3:4b"
+region   = "local"
+
+[stt]
+adapter = "faster_whisper"
+model   = "models/whisper-base.en"
+region  = "local"
+
+[tts]
+adapter = "kokoro"
+model   = "models/kokoro-v1.0.onnx"
+voices  = "models/voices-v1.0.bin"
+voice   = "af_heart"
+region  = "local"
+
+[store]
+path    = "data/{agent}.db"
+key_env = "AGENT_DATA_KEY"  # the name of the variable holding the key, never the key

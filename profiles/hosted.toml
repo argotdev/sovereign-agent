@@ -1,0 +1,34 @@
+# Models on hosted APIs: a closed model for chat, a second vendor for speech.
+# Memory and logs still stay on your machine.
+#
+# Both agents in this repo refuse this profile as shipped, because their data
+# policy allows only "local" and "eu". Running them here means adding "us" to
+# allowed_regions in the agent file, which is a decision someone has to make
+# on purpose.
+#
+# Needs: uv sync --extra anthropic
+
+[chat]
+adapter = "anthropic"
+model   = "claude-opus-5-5"
+effort  = "medium"
+region  = "us"
+
+[stt]
+adapter     = "openai_compat"
+base_url    = "https://api.openai.com/v1"
+model       = "gpt-4o-mini-transcribe"
+api_key_env = "SPEECH_API_KEY"
+region      = "us"
+
+[tts]
+adapter     = "openai_compat"
+base_url    = "https://api.openai.com/v1"
+model       = "gpt-4o-mini-tts"
+voice       = "alloy"
+api_key_env = "SPEECH_API_KEY"
+region      = "us"
+
+[store]
+path    = "data/{agent}.db"
+key_env = "AGENT_DATA_KEY"

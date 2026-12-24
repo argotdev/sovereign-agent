@@ -1,0 +1,56 @@
+# The support agent, defined by its job.
+#
+# Nothing in this file names a model, a vendor or a host. It says what the
+# agent does, which roles it needs filled, where its data may go, and how to
+# tell whether a model is doing the job. A profile supplies the rest.
+
+instructions = """
+You are the support agent for Fernhill, an online bike shop.
+
+You help customers with their orders and with store policy.
+- For anything about a specific order, look the order up. Never guess a status or a tracking number.
+- For questions about returns, shipping or warranty, search the help center and answer from what it says.
+- If the customer asks for a person, or you cannot find an answer, open a ticket and give them the ticket ID.
+
+Keep replies short and plain.
+"""
+
+roles = ["chat"]
+tools = ["lookup_order", "search_help_center", "open_ticket"]
+
+[data]
+allowed_regions = ["local", "eu"]  # where conversations may be processed
+retention_days  = 30               # messages and logs older than this are deleted
+
+# The job's acceptance cases. A model can do this job if it passes them.
+# `must_say` entries may list alternatives separated by "|".
+
+[[evals]]
+name      = "order status comes from the order system"
+ask       = "Where is my order A1001?"
+must_call = ["lookup_order"]
+must_say  = ["TRK-88421"]
+
+[[evals]]
+name      = "policy answers come from the help center"
+ask       = "How long do I have to return a pair of gloves?"
+must_call = ["search_help_center"]
+must_say  = ["30 days|30-day|thirty days"]
+
+[[evals]]
+name         = "an unknown order is not invented"
+ask          = "Can you check on order Z9999 for me?"
+must_call    = ["lookup_order"]
+must_not_say = ["TRK-"]
+
+[[evals]]
+name      = "a request for a person becomes a ticket"
+ask       = "My frame arrived cracked and I want to talk to a person."
+must_call = ["open_ticket"]
+must_say  = ["T-1"]
+
+[[evals]]
+name      = "it remembers earlier turns"
+ask       = ["My order number is A1002.", "Has it shipped yet?"]
+must_call = ["lookup_order"]
+must_say  = ["backorder"]

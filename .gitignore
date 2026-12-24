@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Runtime state: conversations, logs, tickets, exports
+/data/
+
+# Model weights you download
+/models/

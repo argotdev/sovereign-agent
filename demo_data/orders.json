@@ -1,0 +1,22 @@
+{
+  "A1001": {
+    "order_id": "A1001",
+    "status": "shipped",
+    "items": ["Gravel bike tyre 700x40c", "Tubeless sealant 500ml"],
+    "carrier": "DHL",
+    "tracking_number": "TRK-88421"
+  },
+  "A1002": {
+    "order_id": "A1002",
+    "status": "backordered",
+    "items": ["Commuter helmet, size M"],
+    "note": "Waiting on stock from the supplier. Ships as soon as it arrives."
+  },
+  "A1003": {
+    "order_id": "A1003",
+    "status": "delivered",
+    "items": ["Floor pump"],
+    "carrier": "DHL",
+    "tracking_number": "TRK-77310"
+  }
+}
